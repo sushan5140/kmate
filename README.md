@@ -102,4 +102,21 @@ GKS rules, participating universities and document requirements can change each 
 
 Launch-candidate personal project. Release changes are gated by lint, TypeScript, 2027 GKS integrity checks, readiness regression tests and a dedicated release audit before preview/production deployment.
 
+### Release verification checklist
+
+The [integrated P2–P4 and R1–R4 release](https://github.com/sushan5140/kmate/commit/8c017b036c3a837044e1d584c9b3ba7be98ee2c0) recorded passing combined CI and read-only preview smoke checks. Authenticated browser write verification remained pending, and P3.7 remained gated at that checkpoint. Passing CI alone does not establish production deployment or successful authenticated writes.
+
+For targeted regression diagnosis, the following commands are available:
+
+| Command | Scope |
+| --- | --- |
+| `npm run typecheck` | TypeScript checks |
+| `npm run test:gks-integrity` | 2027 GKS data integrity |
+| `npm run test:readiness` | Application readiness and professor outreach regressions |
+| `npm run test:outreach` | Professor outreach regressions only |
+| `npm run test:release` | Release invariants |
+| `npm run verify:quick` | Combined lint, typecheck, integrity, readiness and release checks |
+
+Run the combined gate before merging application changes. Separately verify read-only navigation and authenticated write flows in an authorized preview environment with test accounts and non-production data. Record the tested commit, environment and results; leave any untested flow explicitly pending.
+
 This repository combines full-stack development, structured scholarship data, privacy design, applicant workflow tooling and a deliberately conservative official-source policy.
