@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         "/profile/",
         "/settings/",
         "/application-readiness",
+        "/decision-radar",
         "/requirement-checker",
         "/official-guidelines",
         "/interview-db",
