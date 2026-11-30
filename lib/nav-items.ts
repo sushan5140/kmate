@@ -15,6 +15,7 @@ import {
   HelpCircle,
   ClipboardCheck,
   FolderCheck,
+  Radar,
 } from "lucide-react";
 
 export type NavGroup = "overview" | "application" | "resources" | "preparation" | "community";
@@ -50,6 +51,7 @@ export const NAV_ITEMS: NavItem[] = [
 
   { href: "/application-readiness", label: "Application Readiness", icon: FolderCheck, group: "application" },
   { href: "/requirement-checker", label: "Requirement Checker", icon: ClipboardCheck, group: "application" },
+  { href: "/decision-radar", label: "Decision Radar", icon: Radar, group: "application" },
 
   { href: "/gks", label: "GKS Assistant", icon: Bot, group: "resources" },
   { href: "/official-guidelines", label: "Official Guidelines", icon: FileText, group: "resources" },
